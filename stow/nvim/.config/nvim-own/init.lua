@@ -5,6 +5,7 @@ vim.g.have_nerd_font = true
 require 'config/options'
 require 'config/keymaps'
 require 'config/autocommands'
+require 'config/hide-comments'
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
