@@ -1,0 +1,7 @@
+# Colors matching the wezterm setup (tokyonight_night)
+theme = TokyoNight Night
+
+font-size = 14
+adjust-cell-height = 15%
+
+window-decoration = false
