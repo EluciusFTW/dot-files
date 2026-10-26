@@ -125,7 +125,20 @@ return {
             if fname:match '%.fsx$' then
               on_dir(vim.fn.fnamemodify(fname, ':h'))
             else
-              on_dir(vim.fs.root(bufnr, { '*.sln', '*.fsproj', '.git' }))
+              -- vim.fs.root matches names literally (no globs), so match extensions with a function
+              local function ext(...)
+                local exts = { ... }
+                return function(name)
+                  for _, e in ipairs(exts) do
+                    if name:match('%.' .. e .. '$') then
+                      return true
+                    end
+                  end
+                  return false
+                end
+              end
+              -- .git before .fsproj, so a multi-project repo without a solution shares one root
+              on_dir(vim.fs.root(bufnr, { ext('sln', 'slnx'), '.git', ext('fsproj') }))
             end
           end,
         },
