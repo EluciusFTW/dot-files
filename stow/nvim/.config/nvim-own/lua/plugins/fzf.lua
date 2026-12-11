@@ -1,11 +1,6 @@
 return {
   'ibhagwan/fzf-lua',
-  dependencies = { 'echasnovski/mini.icons' },
-  opts = {
-    files = {
-      formatter = 'path.filename_first',
-    },
-  },
+  dependencies = { 'nvim-mini/mini.icons' },
   config = function()
     local actions = require 'fzf-lua.actions'
     require('fzf-lua').setup {

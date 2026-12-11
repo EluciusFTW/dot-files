@@ -2,8 +2,7 @@ return {
   'stevearc/oil.nvim',
   ---@module 'oil'
   ---@type 'oil.SetupOpts'
-  opts = {},
-  dependencies = { { 'echasnovski/mini.icons', opts = {} } },
+  dependencies = { { 'nvim-mini/mini.icons', opts = {} } },
   config = function()
     require('oil').setup {
       default_file_explorer = true,
@@ -27,9 +26,6 @@ return {
       '<cmd>Oil<CR>',
       desc = 'Open Oil file explorer',
     },
-  },
-  view_options = {
-    show_hidden = true,
   },
   lazy = false,
 }
