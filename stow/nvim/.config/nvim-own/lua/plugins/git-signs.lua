@@ -14,16 +14,18 @@ return {
     local gs = require 'gitsigns'
 
     local actions = {
-      ['Stage hunk'] = gs.stage_hunk,
-      ['Undo stage hunk'] = gs.undo_stage_hunk,
+      ['Toggle stage hunk - <Leader>hs'] = gs.stage_hunk,
       ['Reset hunk'] = gs.reset_hunk,
       ['Preview hunk'] = gs.preview_hunk,
-      ['Blame line'] = gs.blame_line,
+      ['Blame line - <Leader>hb'] = gs.blame_line,
       ['Toggle blame'] = gs.toggle_current_line_blame,
       ['Diff this'] = gs.diffthis,
-      ['Toggle deleted'] = gs.toggle_deleted,
-      ['Next hunk'] = gs.next_hunk,
-      ['Prev hunk'] = gs.prev_hunk,
+      ['Next hunk - h]'] = function()
+        gs.nav_hunk 'next'
+      end,
+      ['Prev hunk - ]h'] = function()
+        gs.nav_hunk 'prev'
+      end,
       ['Stage buffer'] = gs.stage_buffer,
       ['Reset buffer'] = gs.reset_buffer,
     }
@@ -58,5 +60,13 @@ return {
     vim.keymap.set('n', '<leader>gp', gitsigns_picker, {
       desc = 'Gitsigns picker',
     })
+    vim.keymap.set('n', ']h', function()
+      gs.nav_hunk 'next'
+    end, { desc = 'Next hunk' })
+    vim.keymap.set('n', '[h', function()
+      gs.nav_hunk 'prev'
+    end, { desc = 'Prev hunk' })
+    vim.keymap.set('n', '<leader>hb', gs.blame_line, { desc = 'Git [H]unk [B]lame line' })
+    vim.keymap.set('n', '<leader>hs', gs.stage_hunk, { desc = 'Git [H]unk [S]tage' })
   end,
 }
