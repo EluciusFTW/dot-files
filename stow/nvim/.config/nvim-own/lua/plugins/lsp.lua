@@ -1,12 +1,11 @@
 return {
-  -- `lazydev` configures Lua LSP for your Neovim config, runtime and plugins
-  -- used for completion, annotations and signatures of Neovim apis
-  'folke/lazydev.nvim',
-  ft = 'lua',
-  opts = {
-    library = {
-      -- Load luvit types when the `vim.uv` word is found
-      { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+  {
+    'folke/lazydev.nvim',
+    ft = 'lua',
+    opts = {
+      library = {
+        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+      },
     },
   },
   {
@@ -138,25 +137,11 @@ return {
                 end
               end
               -- .git before .fsproj, so a multi-project repo without a solution shares one root
-              on_dir(vim.fs.root(bufnr, { ext('sln', 'slnx'), '.git', ext('fsproj') }))
+              on_dir(vim.fs.root(bufnr, { ext('sln', 'slnx'), '.git', ext 'fsproj' }))
             end
           end,
         },
-        lua_ls = {
-          settings = {
-            Lua = {
-              runtime = { version = 'LuaJIT' },
-              diagnostics = {
-                globals = { 'vim' },
-              },
-              workspace = {
-                checkThirdParty = false,
-                library = vim.api.nvim_get_runtime_file('', true),
-              },
-              telemetry = { enable = false },
-            },
-          },
-        },
+        lua_ls = {},
       }
 
       for server_name, server_config in pairs(servers) do
