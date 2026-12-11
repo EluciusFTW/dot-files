@@ -37,7 +37,7 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "quicker.nvim": { "branch": "master", "commit": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
-  "schemastore.nvim": { "branch": "main", "commit": "966d58c6cf5007a5ba3f668956a8a14c98aac34a" },
+  "schemastore.nvim": { "branch": "main", "commit": "a02148073a242717b74c814b3f309ac96178d1ca" },
   "showkeys": { "branch": "main", "commit": "cb0a50296f11f1e585acffba8c253b9e8afc1f84" },
   "smear-cursor.nvim": { "branch": "main", "commit": "f6cb57c342268177f719acc3968b9d8de3ecc969" },
   "tiny-inline-diagnostic.nvim": { "branch": "main", "commit": "02804864ff560cf99be11ba4e5a0a7ef62f8593b" },
