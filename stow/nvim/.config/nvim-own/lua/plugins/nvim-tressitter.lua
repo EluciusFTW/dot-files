@@ -70,63 +70,6 @@ return {
           end
         end,
       })
-
-      -- Incremental selection was also dropped from core; reimplement the old
-      -- <Enter>/<BackSpace> mappings on top of the treesitter API.
-      local sel_stack = {}
-
-      local function visual_select(node)
-        local srow, scol, erow, ecol = node:range()
-        -- range end is exclusive; if it lands on column 0, step back a line
-        if ecol == 0 and erow > srow then
-          erow = erow - 1
-          ecol = #vim.fn.getline(erow + 1)
-        end
-        vim.api.nvim_win_set_cursor(0, { srow + 1, scol })
-        vim.cmd 'normal! v'
-        vim.api.nvim_win_set_cursor(0, { erow + 1, math.max(ecol - 1, 0) })
-      end
-
-      local function same_range(a, b)
-        local a1, a2, a3, a4 = a:range()
-        local b1, b2, b3, b4 = b:range()
-        return a1 == b1 and a2 == b2 and a3 == b3 and a4 == b4
-      end
-
-      local function init_or_expand()
-        local mode = vim.fn.mode()
-        if mode ~= 'v' and mode ~= 'V' and mode ~= '\22' then
-          sel_stack = {}
-        end
-
-        local node
-        if #sel_stack == 0 then
-          node = vim.treesitter.get_node()
-        else
-          node = sel_stack[#sel_stack]:parent()
-          -- skip parents that cover the exact same range
-          while node and node:parent() and same_range(node, node:parent()) do
-            node = node:parent()
-          end
-        end
-
-        if not node then
-          return
-        end
-        sel_stack[#sel_stack + 1] = node
-        visual_select(node)
-      end
-
-      local function shrink()
-        if #sel_stack > 1 then
-          sel_stack[#sel_stack] = nil
-          visual_select(sel_stack[#sel_stack])
-        end
-      end
-
-      vim.keymap.set('n', '<Enter>', init_or_expand, { desc = 'TS: init selection' })
-      vim.keymap.set('x', '<Enter>', init_or_expand, { desc = 'TS: expand selection' })
-      vim.keymap.set('x', '<BackSpace>', shrink, { desc = 'TS: shrink selection' })
     end,
   },
   {
